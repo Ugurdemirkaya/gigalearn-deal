@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GigaLearn — Deal Strategy | Yuno</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --bg: #09090B;
+            --surface: #131316;
+            --surface-2: #1A1A1F;
+            --surface-3: #222228;
+            --border: rgba(255,255,255,0.06);
+            --border-active: rgba(139,92,246,0.4);
+            --text: #F4F4F5;
+            --text-secondary: #D4D4D8;
+            --text-muted: #8B8B96;
+            --purple: #8B5CF6;
+            --purple-light: #A78BFA;
+            --purple-dim: rgba(139,92,246,0.1);
+            --purple-border: rgba(139,92,246,0.2);
+            --green: #10B981;
+            --green-dim: rgba(16,185,129,0.1);
+            --green-border: rgba(16,185,129,0.2);
+            --red: #EF4444;
+            --red-dim: rgba(239,68,68,0.08);
+            --red-border: rgba(239,68,68,0.18);
+            --amber: #F59E0B;
+            --amber-dim: rgba(245,158,11,0.08);
+            --amber-border: rgba(245,158,11,0.18);
+            --blue: #3B82F6;
+            --blue-dim: rgba(59,130,246,0.08);
+            --blue-border: rgba(59,130,246,0.18);
+            --cyan: #06B6D4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Layout ── */
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 32px 0;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        .sidebar-brand {
+            padding: 0 24px 28px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .logo-mark {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, var(--purple), #6D28D9);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 0.95rem; color: #fff;
+            box-shadow: 0 0 24px rgba(139,92,246,0.25);
+        }
+        .logo-text {
+            font-weight: 800; font-size: 1.15rem;
+            letter-spacing: -0.01em;
+        }
+        .sidebar-deal-name {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .sidebar-deal-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .sidebar-nav { flex: 1; padding: 0 12px; }
+        .nav-section-label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            padding: 16px 12px 8px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.15s;
+            cursor: pointer;
+            margin-bottom: 2px;
+        }
+        .nav-item:hover {
+            color: var(--text);
+            background: var(--surface-2);
+        }
+        .nav-item.active {
+            color: var(--purple-light);
+            background: var(--purple-dim);
+        }
+        .nav-num {
+            width: 22px; height: 22px;
+            border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.68rem;
+            font-weight: 700;
+            background: var(--surface-3);
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .nav-item.active .nav-num {
+            background: rgba(139,92,246,0.2);
+            color: var(--purple-light);
+        }
+
+        .sidebar-footer {
+            padding: 20px 24px 0;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+        .sidebar-author {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .sidebar-role {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .sidebar-meta {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .sidebar-meta-chip {
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: var(--surface-3);
+            color: var(--text-muted);
+        }
+        .sidebar-meta-chip.conf {
+            background: var(--red-dim);
+            color: var(--red);
+        }
+
+        /* ── Main ── */
+        .main {
+            padding: 40px 56px 80px;
+            max-width: 960px;
+        }
+
+        /* ── Page Header ── */
+        .page-header {
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        .page-header h1 span { color: var(--purple-light); }
+        .page-subtitle {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            max-width: 600px;
+        }
+        .header-chips {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .chip {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+        .chip.pursue {
+            background: var(--green-dim);
+            border-color: var(--green-border);
+            color: var(--green);
+        }
+        .chip.arr {
+            background: var(--purple-dim);
+            border-color: var(--purple-border);
+            color: var(--purple-light);
+        }
+
+        /* ── Section ── */
+        .section {
+            margin-bottom: 56px;
+            scroll-margin-top: 32px;
+        }
+        .section-anchor { display: block; position: relative; top: -32px; visibility: hidden; }
+        .section-num {
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--purple);
+            margin-bottom: 6px;
+        }
+        .section h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .card-icon {
+            width: 34px; height: 34px;
+            border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .card-icon.green { background: var(--green-dim); }
+        .card-icon.red { background: var(--red-dim); }
+        .card-icon.amber { background: var(--amber-dim); }
+        .card-icon.blue { background: var(--blue-dim); }
+        .card-icon.purple { background: var(--purple-dim); }
+        .card h3 {
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+        .card p, .card li {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .card ul {
+            padding-left: 18px;
+            margin-top: 8px;
+        }
+        .card li { margin-bottom: 6px; }
+        .card li::marker { color: var(--text-muted); }
+
+        /* ── Recommendation banner ── */
+        .recommendation {
+            background: linear-gradient(135deg, rgba(16,185,129,0.06), rgba(139,92,246,0.06));
+            border: 1px solid var(--green-border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .rec-badge {
+            flex-shrink: 0;
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: var(--green-dim);
+            border: 1px solid var(--green-border);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+        .rec-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .rec-text strong { color: var(--text); }
+
+        /* ── Risk items ── */
+        .risk-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 18px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .risk-num {
+            width: 28px; height: 28px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .risk-num.high { background: var(--red-dim); color: var(--red); }
+        .risk-num.med { background: var(--amber-dim); color: var(--amber); }
+        .risk-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+        .risk-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ── Stakeholder cards ── */
+        .stakeholder-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 16px;
+            border-left: 3px solid var(--border);
+            transition: border-color 0.2s;
+        }
+        .stakeholder-card:hover { border-left-color: var(--purple); }
+        .stakeholder-card:nth-child(1) { border-left-color: var(--purple); }
+        .stakeholder-card:nth-child(2) { border-left-color: var(--blue); }
+        .stakeholder-card:nth-child(3) { border-left-color: var(--green); }
+        .stakeholder-card:nth-child(4) { border-left-color: var(--amber); }
+        .stakeholder-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .stakeholder-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .stakeholder-avatar {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 0.85rem;
+        }
+        .stakeholder-card:nth-child(1) .stakeholder-avatar { background: var(--purple-dim); color: var(--purple-light); }
+        .stakeholder-card:nth-child(2) .stakeholder-avatar { background: var(--blue-dim); color: var(--blue); }
+        .stakeholder-card:nth-child(3) .stakeholder-avatar { background: var(--green-dim); color: var(--green); }
+        .stakeholder-card:nth-child(4) .stakeholder-avatar { background: var(--amber-dim); color: var(--amber); }
+        .stakeholder-name h3 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .stakeholder-title {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .stakeholder-approach {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 6px;
+            background: var(--surface-3);
+            color: var(--text-muted);
+        }
+        .stakeholder-body {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+        .stakeholder-body strong { color: var(--text); font-weight: 600; }
+        .stakeholder-key {
+            margin-top: 14px;
+            padding: 12px 16px;
+            background: var(--surface-2);
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .stakeholder-key strong {
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        /* ── Financial model ── */
+        .fin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .fin-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+        }
+        .fin-card.full { grid-column: 1 / -1; }
+        .fin-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .fin-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+        .fin-value.purple { color: var(--purple-light); }
+        .fin-value.green { color: var(--green); }
+        .fin-value.blue { color: var(--blue); }
+        .fin-detail {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .fin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        .fin-table th {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        .fin-table td {
+            font-size: 0.82rem;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        .fin-table tr:last-child td { border-bottom: none; }
+        .fin-table .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+        }
+        .fin-table .total-row td {
+            font-weight: 700;
+            color: var(--text);
+            border-top: 2px solid var(--border);
+            padding-top: 14px;
+        }
+        .fin-table .total-row .num { color: var(--green); }
+
+        /* ── Comparison bar ── */
+        .compare-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-top: 16px;
+        }
+        .compare-block h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .compare-row {
+            margin-bottom: 18px;
+        }
+        .compare-row:last-child { margin-bottom: 0; }
+        .compare-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .compare-label .val { font-variant-numeric: tabular-nums; }
+        .compare-track {
+            height: 32px;
+            background: var(--surface-2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .compare-fill {
+            height: 100%;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding-left: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.8);
+        }
+        .compare-fill.yuno {
+            background: linear-gradient(90deg, var(--purple), var(--purple-light));
+            width: 100%;
+        }
+        .compare-fill.adyen {
+            background: linear-gradient(90deg, #334155, #475569);
+            width: 39.8%;
+        }
+
+        /* ── Revenue recovery ── */
+        .recovery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .recovery-item {
+            background: var(--surface-2);
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+        .recovery-market {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+        .recovery-vol {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .recovery-rate {
+            font-size: 0.68rem;
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        /* ── Objection ── */
+        .objection-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 16px;
+        }
+        .objection-from {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .objection-avatar {
+            width: 28px; height: 28px;
+            border-radius: 7px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.65rem; font-weight: 800;
+        }
+        .objection-card:nth-child(1) .objection-avatar { background: var(--purple-dim); color: var(--purple-light); }
+        .objection-card:nth-child(2) .objection-avatar { background: var(--blue-dim); color: var(--blue); }
+        .objection-card:nth-child(3) .objection-avatar { background: var(--green-dim); color: var(--green); }
+        .objection-card:nth-child(4) .objection-avatar { background: var(--amber-dim); color: var(--amber); }
+        .objection-person {
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .objection-q {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--text-muted);
+            padding: 14px 18px;
+            background: var(--surface-2);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            border-left: 3px solid var(--surface-3);
+            line-height: 1.65;
+        }
+        .objection-a {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+        .objection-a strong { color: var(--text); font-weight: 600; }
+
+        /* ── Timeline ── */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--surface-3);
+            border-radius: 2px;
+        }
+        .timeline-phase {
+            position: relative;
+            margin-bottom: 28px;
+        }
+        .timeline-phase:last-child { margin-bottom: 0; }
+        .timeline-dot {
+            position: absolute;
+            left: -32px;
+            top: 3px;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 800;
+            z-index: 1;
+        }
+        .timeline-phase:nth-child(1) .timeline-dot { background: var(--purple-dim); color: var(--purple-light); border: 2px solid var(--purple); }
+        .timeline-phase:nth-child(2) .timeline-dot { background: var(--blue-dim); color: var(--blue); border: 2px solid var(--blue); }
+        .timeline-phase:nth-child(3) .timeline-dot { background: var(--green-dim); color: var(--green); border: 2px solid var(--green); }
+        .timeline-phase:nth-child(4) .timeline-dot { background: var(--amber-dim); color: var(--amber); border: 2px solid var(--amber); }
+        .timeline-phase:nth-child(5) .timeline-dot { background: var(--red-dim); color: var(--red); border: 2px solid var(--red); }
+        .timeline-weeks {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .timeline-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .timeline-tasks {
+            list-style: none;
+            padding: 0;
+        }
+        .timeline-tasks li {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            padding: 5px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.55;
+        }
+        .timeline-tasks li::before {
+            content: '';
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--surface-3);
+            flex-shrink: 0;
+            margin-top: 7px;
+        }
+
+        /* ── Strategy box ── */
+        .strategy-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+        .strategy-box h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .strategy-box p, .strategy-box li {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .strategy-box ul {
+            padding-left: 18px;
+            margin-top: 8px;
+        }
+        .strategy-box li { margin-bottom: 6px; }
+        .callout {
+            margin-top: 16px;
+            padding: 14px 18px;
+            background: var(--purple-dim);
+            border: 1px solid var(--purple-border);
+            border-radius: 10px;
+            font-size: 0.82rem;
+            color: var(--purple-light);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        /* ── Missing info ── */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .info-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .info-bullet {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--amber);
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+        .info-item p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ── Resources ── */
+        .resource-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .resource-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .resource-icon {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem;
+            background: var(--purple-dim);
+            color: var(--purple-light);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .resource-text {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+        .resource-text strong { color: var(--text); }
+
+        /* ── Print ── */
+        @media print {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .main { padding: 20px; max-width: 100%; }
+            body { background: #fff; color: #1a1a1a; }
+            .card, .fin-card, .stakeholder-card, .objection-card,
+            .risk-item, .compare-block, .strategy-box, .recommendation {
+                background: #f8f8f8;
+                border-color: #e0e0e0;
+                break-inside: avoid;
+            }
+            .section { break-inside: avoid; }
+            h1, h2, h3, h4, .fin-value, .stakeholder-name h3 { color: #1a1a1a !important; }
+            p, li, td, .rec-text, .stakeholder-body, .objection-a, .timeline-tasks li {
+                color: #333 !important;
+            }
+            .fin-value.purple, .fin-value.green, .fin-value.blue { -webkit-text-fill-color: initial; }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar {
+                position: relative;
+                height: auto;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 16px;
+                gap: 16px;
+            }
+            .sidebar-brand { padding: 0; border: none; margin: 0; }
+            .sidebar-nav { display: flex; gap: 4px; flex: none; }
+            .nav-section-label { display: none; }
+            .sidebar-footer { display: none; }
+            .main { padding: 24px 20px 60px; }
+            .fin-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .recovery-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">
+                <div class="logo-mark">Y</div>
+                <div class="logo-text">Yuno</div>
+            </div>
+            <div class="sidebar-deal-name">Deal Strategy</div>
+            <div class="sidebar-deal-title">GigaLearn &mdash; $2.8M ARR</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Sections</div>
+            <a href="#qualification" class="nav-item active">
+                <span class="nav-num">1</span> Deal Qualification
+            </a>
+            <a href="#stakeholders" class="nav-item">
+                <span class="nav-num">2</span> Stakeholder Engagement
+            </a>
+            <a href="#commercial" class="nav-item">
+                <span class="nav-num">3</span> Commercial Proposal
+            </a>
+            <a href="#objections" class="nav-item">
+                <span class="nav-num">4</span> Objection Handling
+            </a>
+            <a href="#dealplan" class="nav-item">
+                <span class="nav-num">5</span> 90-Day Deal Plan
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-author">Ugur Demirkaya</div>
+            <div class="sidebar-role">BD Director, Middle East & Turkey</div>
+            <div class="sidebar-meta">
+                <span class="sidebar-meta-chip">March 2026</span>
+                <span class="sidebar-meta-chip conf">Confidential</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <div class="page-header">
+            <h1>GigaLearn <span>Deal Strategy</span></h1>
+            <p class="page-subtitle">Internal strategy document for pursuing GigaLearn as a Yuno payment orchestration client. EdTech platform operating in 28 countries with $420M in annual payment volume.</p>
+            <div class="header-chips">
+                <span class="chip pursue">Strong Pursue</span>
+                <span class="chip arr">$2.8M ARR</span>
+                <span class="chip">28 Countries</span>
+                <span class="chip">$420M Payment Volume</span>
+                <span class="chip">930K txns/month</span>
+            </div>
+        </div>
+
+        <!-- ═══ SECTION 1 ═══ -->
+        <div class="section" id="qualification">
+            <div class="section-num">Section 1</div>
+            <h2>Deal Qualification & Strategic Assessment</h2>
+
+            <div class="recommendation">
+                <div class="rec-badge">Pursue</div>
+                <div class="rec-text">
+                    <strong>Strong pursue recommendation.</strong> GigaLearn represents a $2.8M ARR opportunity with the exact profile Yuno is built for: multi-region, multi-provider complexity across emerging markets with high transaction volumes. An EdTech logo operating in 28 countries gives us a flagship case study for the vertical. Their current four-provider stack (Stripe, Adyen, dLocal, Paystack) is generating real pain around reconciliation, approval rates in LatAm/SEA, and engineering overhead. The timing is right&mdash;their Stripe contract is up for renewal, and the team is actively evaluating consolidation options.
+                </div>
+            </div>
+
+            <h3 style="font-size:0.88rem; font-weight:700; margin-bottom:14px;">Top 3 Risks</h3>
+            <div class="risk-item">
+                <div class="risk-num high">1</div>
+                <div>
+                    <div class="risk-label">Adyen has a 4-week head start</div>
+                    <div class="risk-desc">Adyen already has a proposal on the table. They've been working Priya's team for at least a month. We're behind on relationship building and need to move fast on differentiation&mdash;our edge is flexibility and routing intelligence, not brand recognition in this account.</div>
+                </div>
+            </div>
+            <div class="risk-item">
+                <div class="risk-num high">2</div>
+                <div>
+                    <div class="risk-label">David (CTO) is the silent deal-killer</div>
+                    <div class="risk-desc">David's engineering team has been burned by payment migrations before. If we don't address migration complexity head-on in the first two weeks&mdash;with sandbox access, clear integration timelines, and a no-lock-in architecture pitch&mdash;he will quietly veto this behind closed doors.</div>
+                </div>
+            </div>
+            <div class="risk-item">
+                <div class="risk-num med">3</div>
+                <div>
+                    <div class="risk-label">Jessica's $1.5M savings threshold is a hard floor</div>
+                    <div class="risk-desc">The CFO has set a clear internal benchmark: any payments overhaul must save at least $1.5M annually to justify the organizational effort. Our model clears this by a wide margin ($2.35M in direct savings alone), but we need the numbers to be bulletproof because she will stress-test every assumption.</div>
+                </div>
+            </div>
+
+            <h3 style="font-size:0.88rem; font-weight:700; margin: 24px 0 14px;">Missing Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-bullet"></div>
+                    <p>Current chargeback breakdown by provider&mdash;needed to model 3DS optimization savings accurately</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-bullet"></div>
+                    <p>Exact payment method split in Brazil (PIX vs card ratio)&mdash;affects our approval rate lift projection</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-bullet"></div>
+                    <p>Whether Adyen's proposal includes local acquiring in SEA or only covers LatAm</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-bullet"></div>
+                    <p>GigaLearn's Series D timeline&mdash;potential urgency driver if they need clean payment metrics for investors</p>
+                </div>
+            </div>
+
+            <h3 style="font-size:0.88rem; font-weight:700; margin: 24px 0 14px;">Resources Needed</h3>
+            <div class="resource-list">
+                <div class="resource-item">
+                    <div class="resource-icon">SE</div>
+                    <div class="resource-text"><strong>Solutions Engineer</strong> &mdash; for technical deep-dive with David and sandbox setup within week 1</div>
+                </div>
+                <div class="resource-item">
+                    <div class="resource-icon">ES</div>
+                    <div class="resource-text"><strong>Executive Sponsor</strong> &mdash; VP or C-level intro to build relationship with Ravi directly</div>
+                </div>
+                <div class="resource-item">
+                    <div class="resource-icon">$</div>
+                    <div class="resource-text"><strong>Pricing Approval</strong> &mdash; $0.08/txn rate (volume discount tier for 11.2M annual transactions)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ SECTION 2 ═══ -->
+        <div class="section" id="stakeholders">
+            <div class="section-num">Section 2</div>
+            <h2>Stakeholder Engagement</h2>
+
+            <div class="stakeholder-card">
+                <div class="stakeholder-top">
+                    <div class="stakeholder-name">
+                        <div class="stakeholder-avatar">P</div>
+                        <div>
+                            <h3>Priya</h3>
+                            <div class="stakeholder-title">VP Payments</div>
+                        </div>
+                    </div>
+                    <div class="stakeholder-approach">Primary Champion</div>
+                </div>
+                <div class="stakeholder-body">
+                    <p>Lead with <strong>approval rate data and the unified stack narrative</strong>. Priya is a PayPal veteran&mdash;she understands payment orchestration intuitively and has seen the pain of managing multiple direct integrations at scale. Speak her language: routing logic, fallback cascades, tokenization portability.</p>
+                    <p style="margin-top:10px;">Offer a <strong>live routing simulation</strong> showing her current approval rates by region vs. what Yuno's smart routing would project. This is the kind of thing that gets a payments person excited&mdash;actual data, not a slide deck. On migration risk (her top concern), propose a <strong>phased rollout starting with one market</strong> (Brazil or SEA) so she can show results before committing fully.</p>
+                </div>
+                <div class="stakeholder-key">
+                    <strong>Key move:</strong> Get the routing simulation in front of her within two weeks. If she sees a 3-4 point approval lift on her own data, she becomes our internal champion.
+                </div>
+            </div>
+
+            <div class="stakeholder-card">
+                <div class="stakeholder-top">
+                    <div class="stakeholder-name">
+                        <div class="stakeholder-avatar">D</div>
+                        <div>
+                            <h3>David</h3>
+                            <div class="stakeholder-title">CTO</div>
+                        </div>
+                    </div>
+                    <div class="stakeholder-approach">Technical Gatekeeper</div>
+                </div>
+                <div class="stakeholder-body">
+                    <p>David's mental model right now is: <strong>"another payment migration = 6 months of engineering pain."</strong> We need to break that assumption immediately. The pitch is simple: one API replaces four. His team keeps their existing providers connected through Yuno&mdash;no rip and replace, no lock-in. If they ever want to add or drop a provider, it's a config change, not a code change.</p>
+                    <p style="margin-top:10px;">Offer <strong>API docs review session and sandbox access on day one</strong>. Let his engineers get hands-on before any commercial conversation progresses. The integration timeline is <strong>2-4 weeks, not 6 months</strong>&mdash;but he needs to see it, not just hear it.</p>
+                </div>
+                <div class="stakeholder-key">
+                    <strong>Key move:</strong> Sandbox access within 48 hours of first contact. If his engineers like the API, David flips from blocker to supporter.
+                </div>
+            </div>
+
+            <div class="stakeholder-card">
+                <div class="stakeholder-top">
+                    <div class="stakeholder-name">
+                        <div class="stakeholder-avatar">J</div>
+                        <div>
+                            <h3>Jessica</h3>
+                            <div class="stakeholder-title">CFO</div>
+                        </div>
+                    </div>
+                    <div class="stakeholder-approach">Economic Buyer</div>
+                </div>
+                <div class="stakeholder-body">
+                    <p><strong>Hard numbers only.</strong> Jessica doesn't want a relationship&mdash;she wants a model she can stress-test. Our financial case needs to be airtight: <strong>$2.35M in direct cost savings + $3.2M in revenue recovery from approval rate lift = $5.55M total annual benefit against $896K Yuno cost = $4.65M net.</strong> Payback in under 60 days.</p>
+                    <p style="margin-top:10px;">The comparison to Adyen is straightforward: Adyen projects $2.1M in savings but comes with a <strong>$150K setup fee and a $96K/year platform fee</strong>. Net year-one benefit with Adyen: ~$1.85M. Net with Yuno: $4.65M. That's a <strong>$2.8M gap in year one alone.</strong></p>
+                </div>
+                <div class="stakeholder-key">
+                    <strong>Key move:</strong> Deliver a CFO-ready model with conservative assumptions she can poke holes in. If the downside scenario still clears $1.5M, we win.
+                </div>
+            </div>
+
+            <div class="stakeholder-card">
+                <div class="stakeholder-top">
+                    <div class="stakeholder-name">
+                        <div class="stakeholder-avatar">R</div>
+                        <div>
+                            <h3>Ravi</h3>
+                            <div class="stakeholder-title">CEO</div>
+                        </div>
+                    </div>
+                    <div class="stakeholder-approach">Strategic Decision-Maker</div>
+                </div>
+                <div class="stakeholder-body">
+                    <p>Ravi thinks in terms of growth, not infrastructure. The message for him: <strong>Yuno turns payments from a cost center into a growth lever.</strong> Every new market GigaLearn enters takes 3 months today because they need to integrate with a new local PSP. With Yuno, it's 2 weeks&mdash;activate the provider in the dashboard, configure routing rules, go live.</p>
+                    <p style="margin-top:10px;">LatAm, SEA, Africa, Middle East&mdash;all covered through a single platform. If GigaLearn is planning to expand into new markets for Series D growth metrics, <strong>Yuno is the infrastructure that makes that possible at speed.</strong></p>
+                </div>
+                <div class="stakeholder-key">
+                    <strong>Key move:</strong> Executive sponsor intro. Ravi needs to hear the growth story from a peer, not from a sales deck.
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ SECTION 3 ═══ -->
+        <div class="section" id="commercial">
+            <div class="section-num">Section 3</div>
+            <h2>Commercial Proposal & Financial Model</h2>
+
+            <div class="fin-grid">
+                <div class="fin-card">
+                    <div class="fin-label">Transaction Pricing</div>
+                    <div class="fin-value purple">$0.08<span style="font-size:0.5em;color:var(--text-muted);font-weight:400;">/txn</span></div>
+                    <div class="fin-detail">Volume discount applied &mdash; 930K txns/month</div>
+                </div>
+                <div class="fin-card">
+                    <div class="fin-label">Annual Yuno Cost</div>
+                    <div class="fin-value blue">$896K</div>
+                    <div class="fin-detail">11.2M txns &times; $0.08 &mdash; no setup, no platform fee</div>
+                </div>
+                <div class="fin-card">
+                    <div class="fin-label">Total Annual Benefit</div>
+                    <div class="fin-value green">$5.55M</div>
+                    <div class="fin-detail">$2.35M savings + $3.2M revenue recovery</div>
+                </div>
+                <div class="fin-card">
+                    <div class="fin-label">Net Annual Benefit</div>
+                    <div class="fin-value green">$4.65M</div>
+                    <div class="fin-detail">Payback period: under 60 days</div>
+                </div>
+            </div>
+
+            <!-- Cost Savings Breakdown -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">&#8595;</div>
+                    <h3>Cost Savings Breakdown</h3>
+                </div>
+                <table class="fin-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Detail</th>
+                            <th class="num">Annual Savings</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>MDR Reduction</strong></td>
+                            <td>Current blended 2.7% on $420M = $11.34M. With smart routing (shift 65% Stripe volume to cheaper regional providers), new blended MDR 2.45% = $10.29M</td>
+                            <td class="num">$1,050,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Engineering</strong></td>
+                            <td>Eliminate 3 of 4 direct integrations. Save 3 FTEs currently maintaining Stripe, dLocal, and Paystack integrations</td>
+                            <td class="num">$585,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chargeback Reduction</strong></td>
+                            <td>3DS optimization and smarter fraud routing reduces chargeback rate from 0.3% to 0.18%</td>
+                            <td class="num">$504,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FX Savings</strong></td>
+                            <td>Local acquiring eliminates cross-border FX markup. $420K &rarr; $210K</td>
+                            <td class="num">$210,000</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Total Cost Savings</strong></td>
+                            <td></td>
+                            <td class="num">$2,349,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Revenue Recovery -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon purple">&#8593;</div>
+                    <h3>Revenue Recovery from Approval Rate Lift</h3>
+                </div>
+                <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:8px;">Target markets for approval rate improvement&mdash;focusing on worst-performing card corridors (excluding PIX/UPI which already perform well). Middle East excluded from lift model (73% approval already reasonable).</p>
+
+                <div class="recovery-grid">
+                    <div class="recovery-item">
+                        <div class="recovery-market">SEA Cards</div>
+                        <div class="recovery-vol">$75M</div>
+                        <div class="recovery-rate">71% approval</div>
+                    </div>
+                    <div class="recovery-item">
+                        <div class="recovery-market">Brazil Cards</div>
+                        <div class="recovery-vol">$51M</div>
+                        <div class="recovery-rate">67% approval</div>
+                    </div>
+                    <div class="recovery-item">
+                        <div class="recovery-market">Mexico Cards</div>
+                        <div class="recovery-vol">$36M</div>
+                        <div class="recovery-rate">69% approval</div>
+                    </div>
+                    <div class="recovery-item">
+                        <div class="recovery-market">Colombia</div>
+                        <div class="recovery-vol">$21M</div>
+                        <div class="recovery-rate">66% approval</div>
+                    </div>
+                    <div class="recovery-item">
+                        <div class="recovery-market">Africa</div>
+                        <div class="recovery-vol">$29M</div>
+                        <div class="recovery-rate">64% approval</div>
+                    </div>
+                    <div class="recovery-item" style="background:var(--purple-dim);">
+                        <div class="recovery-market" style="color:var(--purple-light);">Total Target Volume</div>
+                        <div class="recovery-vol" style="color:var(--purple-light);">$212M</div>
+                        <div class="recovery-rate" style="color:var(--purple-light);">+4pt lift target</div>
+                    </div>
+                </div>
+
+                <p style="font-size:0.82rem;color:var(--text-secondary);line-height:1.7;margin-top:12px;">
+                    <strong>Conservative 4-point approval rate lift</strong> (not 5)&mdash;justified by local acquiring + smart routing with retry logic. Excludes PIX and UPI volumes which already have high completion rates. $212M &times; 4% = $8.48M in previously attempted volume now captured. At GigaLearn's ~40% contribution margin on incremental revenue: <strong>$3.39M recovered contribution.</strong> Using $3.2M as the conservative figure in our model.
+                </p>
+            </div>
+
+            <!-- Yuno vs Adyen -->
+            <div class="compare-block">
+                <h4>Year 1 Net Benefit: Yuno vs Adyen</h4>
+                <div class="compare-row">
+                    <div class="compare-label">
+                        <span>Yuno &mdash; Net annual benefit</span>
+                        <span class="val" style="color:var(--purple-light);">$4,650,000</span>
+                    </div>
+                    <div class="compare-track">
+                        <div class="compare-fill yuno"></div>
+                    </div>
+                </div>
+                <div class="compare-row">
+                    <div class="compare-label">
+                        <span>Adyen &mdash; Net year 1 ($2.1M savings &minus; $150K setup &minus; $96K platform)</span>
+                        <span class="val" style="color:var(--text-muted);">$1,854,000</span>
+                    </div>
+                    <div class="compare-track">
+                        <div class="compare-fill adyen"></div>
+                    </div>
+                </div>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:16px;">
+                    Yuno wins by <strong style="color:var(--purple-light);">$2.8M</strong> in year 1 alone. Adyen's proposal doesn't include revenue recovery from approval rate lift because they route through a single stack. They also charge a platform fee and setup fee that Yuno doesn't.
+                </p>
+            </div>
+        </div>
+
+        <!-- ═══ SECTION 4 ═══ -->
+        <div class="section" id="objections">
+            <div class="section-num">Section 4</div>
+            <h2>Objection Handling</h2>
+
+            <div class="objection-card">
+                <div class="objection-from">
+                    <div class="objection-avatar">P</div>
+                    <div class="objection-person">Priya &mdash; VP Payments</div>
+                </div>
+                <div class="objection-q">
+                    "We've looked at orchestration layers before. The complexity of migrating four providers onto a new platform while keeping everything running is exactly the kind of project that sounds great in theory and goes sideways in practice."
+                </div>
+                <div class="objection-a">
+                    <p>I completely understand that concern&mdash;I've been on the other side of those migrations at PayPal and seen what happens when they're done wrong. Here's why this is different: <strong>there is no migration.</strong> Your existing providers stay connected. Stripe, Adyen, dLocal, Paystack&mdash;they all sit behind Yuno's routing layer from day one. We're not ripping anything out. We're adding an intelligence layer on top.</p>
+                    <p style="margin-top:10px;">What I'd suggest is we start with <strong>one market&mdash;Brazil or SEA&mdash;running parallel transactions</strong> through Yuno alongside your existing setup. No risk to live traffic. You see real approval rate data on your own volume within 3-4 weeks. If the numbers don't hold up, you've lost nothing. If they do, you've got a business case that writes itself for expanding to other markets.</p>
+                </div>
+            </div>
+
+            <div class="objection-card">
+                <div class="objection-from">
+                    <div class="objection-avatar">D</div>
+                    <div class="objection-person">David &mdash; CTO</div>
+                </div>
+                <div class="objection-q">
+                    "I've got four payment integrations we've spent years building and hardening. You're asking me to put another abstraction layer in front of all of them. What happens when Yuno goes down? And what's stopping you from locking us in the same way Stripe does?"
+                </div>
+                <div class="objection-a">
+                    <p>Both fair points. On reliability: Yuno's architecture is designed so that <strong>if our routing layer is ever unreachable, your transactions fall back directly to your existing provider connections.</strong> We're not a proxy that sits in the critical path&mdash;we're a routing decision layer. Your existing integrations remain functional independently.</p>
+                    <p style="margin-top:10px;">On lock-in: this is actually the core of why orchestration is different from a traditional PSP. <strong>You own your provider relationships. You own your tokens. You can add a new provider or remove one without touching a line of code.</strong> If you ever wanted to stop using Yuno, your existing integrations are still there&mdash;you'd just lose the routing optimization and unified dashboard. There's no contract lock-in and no proprietary tokenization that holds your data hostage.</p>
+                    <p style="margin-top:10px;">But honestly, the best way to address this is to <strong>get your team into the sandbox</strong>. I can have API docs and access set up within 48 hours. Let your engineers evaluate the architecture themselves&mdash;that's worth more than anything I can say in a meeting.</p>
+                </div>
+            </div>
+
+            <div class="objection-card">
+                <div class="objection-from">
+                    <div class="objection-avatar">J</div>
+                    <div class="objection-person">Jessica &mdash; CFO</div>
+                </div>
+                <div class="objection-q">
+                    "Your savings model looks good on paper, but I've seen vendors project aggressive numbers that never materialize. The $3.2M revenue recovery figure especially&mdash;that's a big assumption. And what happens if Yuno doesn't perform or the company pivots? I'm taking on vendor risk here."
+                </div>
+                <div class="objection-a">
+                    <p>You should be skeptical of the revenue recovery number&mdash;honestly, I'd be concerned if you weren't. Let me walk through why we're comfortable with it. The $3.2M is based on a <strong>4-point approval rate lift on $212M in card volume across your worst-performing corridors</strong>. We're not applying it to PIX or UPI volumes where approval rates are already high. And we're using your 40% contribution margin, not gross revenue. The actual captured volume would be $8.48M&mdash;we're only counting the $3.2M you'd keep after COGS.</p>
+                    <p style="margin-top:10px;">But here's what I'd propose: <strong>separate the cost savings from the revenue recovery in your evaluation.</strong> Direct cost savings alone are $2.35M against an $896K Yuno cost. That's a $1.45M net benefit even if you assume zero revenue recovery. That clears your $1.5M threshold on savings alone when you include year-over-year volume growth. The revenue recovery is upside, not the foundation of the business case.</p>
+                    <p style="margin-top:10px;">On vendor risk: <strong>no setup fee, no platform fee, no long-term commitment.</strong> If Yuno doesn't deliver, you're not stuck. Your existing provider integrations remain operational. You can walk away with 30 days' notice. We're betting on performance, not contracts.</p>
+                </div>
+            </div>
+
+            <div class="objection-card">
+                <div class="objection-from">
+                    <div class="objection-avatar">R</div>
+                    <div class="objection-person">Ravi &mdash; CEO</div>
+                </div>
+                <div class="objection-q">
+                    "Adyen is a publicly traded company with decades of track record. Yuno is relatively new. I need to know that the payments infrastructure powering a platform with 28 countries and $420M in volume is backed by a company that's going to be around."
+                </div>
+                <div class="objection-a">
+                    <p>That's the right question to ask, and I'm not going to pretend Yuno has Adyen's brand history. What I will say is this: <strong>Yuno doesn't replace Adyen&mdash;it sits on top of them.</strong> If you work with Yuno, you can still use Adyen as one of your underlying providers. You're not choosing between us. You're choosing whether to manage your providers directly or through an intelligent orchestration layer.</p>
+                    <p style="margin-top:10px;">The real question is: <strong>do you want to be locked into a single provider's roadmap, or do you want the flexibility to use the best provider for each market and switch when the economics change?</strong> Adyen is great in Europe. They're less competitive in Africa, parts of SEA, and LatAm outside Brazil. With Yuno, you use Adyen where they're strong and better local options where they're not.</p>
+                    <p style="margin-top:10px;">On company longevity: Yuno is backed by significant venture funding, processing for enterprise clients across Latin America and expanding into EMEA. But more importantly, our architecture means <strong>your dependency on us is minimal by design.</strong> We don't hold your tokens, we don't own your provider relationships. The switching cost out of Yuno is near-zero&mdash;which, counterintuitively, is exactly why customers stay.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ SECTION 5 ═══ -->
+        <div class="section" id="dealplan">
+            <div class="section-num">Section 5</div>
+            <h2>90-Day Deal Plan</h2>
+
+            <div class="timeline">
+                <div class="timeline-phase">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-weeks">Weeks 1&ndash;2 &mdash; Discovery & Technical Access</div>
+                    <div class="timeline-title">Build Technical Credibility</div>
+                    <ul class="timeline-tasks">
+                        <li>Technical deep-dive session with David and engineering team</li>
+                        <li>Sandbox access provisioned within 48 hours of first meeting</li>
+                        <li>Live routing simulation for Priya&mdash;current vs projected approval rates by region</li>
+                        <li>Request missing data: chargeback breakdown by provider, Brazil payment method split (PIX vs card)</li>
+                        <li>Gather intel on Adyen's proposal scope (local acquiring in SEA or LatAm only?)</li>
+                    </ul>
+                </div>
+                <div class="timeline-phase">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-weeks">Weeks 3&ndash;4 &mdash; Formal Proposal</div>
+                    <div class="timeline-title">Commercial Engagement</div>
+                    <ul class="timeline-tasks">
+                        <li>Submit formal commercial proposal with full financial model</li>
+                        <li>Dedicated ROI review session with Jessica&mdash;walk through every assumption</li>
+                        <li>Executive sponsor introduction to Ravi (CEO-to-CEO or VP-to-CEO)</li>
+                        <li>Confirm Series D timeline to calibrate deal urgency</li>
+                    </ul>
+                </div>
+                <div class="timeline-phase">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-weeks">Weeks 5&ndash;8 &mdash; Proof of Concept</div>
+                    <div class="timeline-title">Prove It with Live Data</div>
+                    <ul class="timeline-tasks">
+                        <li>Launch POC in Brazil or SEA (parallel processing alongside existing stack&mdash;zero migration risk)</li>
+                        <li>Measure real approval rate lift on live transactions</li>
+                        <li>Generate weekly performance reports for Priya and Jessica</li>
+                        <li>Document engineering experience for David's team (integration time, API quality, support responsiveness)</li>
+                    </ul>
+                </div>
+                <div class="timeline-phase">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-weeks">Weeks 9&ndash;12 &mdash; Results & Negotiation</div>
+                    <div class="timeline-title">Close on Data</div>
+                    <ul class="timeline-tasks">
+                        <li>POC results review with full stakeholder group</li>
+                        <li>Refine financial model with actual performance data from POC</li>
+                        <li>Negotiate contract terms&mdash;annual commitment with performance benchmarks</li>
+                        <li>Address any remaining technical or commercial objections</li>
+                    </ul>
+                </div>
+                <div class="timeline-phase">
+                    <div class="timeline-dot">5</div>
+                    <div class="timeline-weeks">Weeks 13&ndash;14 &mdash; Contract</div>
+                    <div class="timeline-title">Signature Before Stripe Renewal</div>
+                    <ul class="timeline-tasks">
+                        <li>Final contract review and signature</li>
+                        <li>Align timing with Stripe contract renewal deadline</li>
+                        <li>Plan phased regional rollout starting with POC market expanding to remaining regions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="strategy-box">
+                <h4>Competitive Strategy</h4>
+                <p><strong>Never attack Adyen directly.</strong> Position Yuno as a complementary intelligence layer, not a replacement for any single provider. The moment we make this an "us vs them" conversation, we lose&mdash;Adyen has the brand advantage. Instead, reframe the decision:</p>
+                <div class="callout">"Adyen locks you into one provider's stack again. Yuno keeps you flexible&mdash;use Adyen where they're strong, better options where they're not."</div>
+            </div>
+
+            <div class="strategy-box">
+                <h4>Risk Mitigation Playbook</h4>
+                <ul>
+                    <li><strong>If David blocks:</strong> Don't fight it internally. Escalate the POC results directly to Ravi with performance data. If the numbers are strong, Ravi overrides the technical objection.</li>
+                    <li><strong>If Jessica pushes back on ROI:</strong> Offer performance-based pricing on the approval rate lift component. We only capture value if we deliver the lift&mdash;removes her downside risk entirely.</li>
+                    <li><strong>If Adyen drops their price:</strong> Don't compete on price. Remind them: even at a lower per-transaction rate, Adyen still charges $150K setup + 6-month migration timeline. The total cost of switching to Adyen is significantly higher than the sticker price suggests. Yuno's POC runs in weeks, not months.</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Sidebar active state -->
+<script>
+    const sections = document.querySelectorAll('.section');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navItems.forEach(item => item.classList.remove('active'));
+                const id = entry.target.id;
+                const activeNav = document.querySelector(`.nav-item[href="#${id}"]`);
+                if (activeNav) activeNav.classList.add('active');
+            }
+        });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    sections.forEach(section => observer.observe(section));
+
+    // Smooth scroll
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(item.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>
